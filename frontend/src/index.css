@@ -1,0 +1,54 @@
+/* estilos simples y responsive */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, Arial, sans-serif; background: #f3f4f6; color: #222; }
+h2 { margin-top: 0; }
+button { cursor: pointer; padding: 8px 12px; border: 1px solid #bbb; border-radius: 6px; background: #fff; margin: 2px; }
+button.principal { background: #1f4e79; color: #fff; border-color: #1f4e79; }
+button.peligro { background: #b3261e; color: #fff; border-color: #b3261e; }
+input, select { padding: 8px; border: 1px solid #bbb; border-radius: 6px; font-size: 14px; max-width: 100%; }
+
+.menu { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: #1f4e79; color: #fff; padding: 10px 16px; }
+.menu .marca { font-size: 20px; margin-right: 10px; }
+.menu nav { display: flex; flex-wrap: wrap; flex: 1; }
+.menu nav button { background: transparent; color: #fff; border-color: transparent; }
+.menu nav button.activo { background: #fff; color: #1f4e79; }
+.menu .quien { font-size: 13px; }
+.menu .salir { background: #b3261e; color: #fff; border-color: #b3261e; }
+
+.contenido { max-width: 1100px; margin: 0 auto; padding: 16px; }
+.formulario { display: flex; flex-wrap: wrap; gap: 8px; background: #fff; padding: 12px; border-radius: 8px; margin-bottom: 12px; align-items: center; }
+.formulario .ancho { flex: 1 1 100%; }
+.presupuesto { padding: 0 8px; }
+.tabla-scroll { overflow-x: auto; background: #fff; border-radius: 8px; margin-top: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 8px; border-bottom: 1px solid #e5e5e5; text-align: left; white-space: nowrap; }
+th { background: #eef2f6; }
+td.corto { max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+select.estado { font-weight: bold; }
+select.estado.pendiente { background: #fff3c4; }
+select.estado.en-produccion { background: #cfe3f7; }
+select.estado.entregado { background: #cdebcd; }
+
+.error { color: #b3261e; font-weight: bold; }
+.info { color: #2e6b2e; font-weight: bold; }
+
+.login { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.tarjeta { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+.login .tarjeta { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 10px; }
+.login h2, .login h3 { margin: 0; text-align: center; }
+.captcha { display: flex; gap: 8px; align-items: center; }
+.captcha span { background: #eef2f6; padding: 8px 12px; border-radius: 6px; font-weight: bold; white-space: nowrap; }
+.captcha input { flex: 1; min-width: 0; }
+.enlaces { display: flex; justify-content: space-between; font-size: 14px; }
+.enlaces a { color: #1f4e79; cursor: pointer; text-decoration: underline; }
+.fuerza { padding: 6px; border-radius: 6px; text-align: center; font-weight: bold; }
+.fuerza.debil { background: #f8d0cd; color: #8a1c14; }
+.fuerza.intermedio { background: #fff3c4; color: #7a5a00; }
+.fuerza.fuerte { background: #cdebcd; color: #1f5a1f; }
+
+.graficos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+
+@media (max-width: 600px) {
+  .menu { flex-direction: column; align-items: stretch; }
+  .formulario input, .formulario select { flex: 1 1 100%; }
+}
