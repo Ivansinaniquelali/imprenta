@@ -49,7 +49,8 @@ router.put('/:id', reglas, async (req, res) => {
     [cliente_id, tipo_producto, material, cantidad, especificaciones || '', presupuesto, fecha_entrega, estado || 'pendiente', req.params.id]);
   res.json({ mensaje: 'Pedido actualizado', presupuesto });
 });
-
+//3.Se crea,lista,edita y elimina
+//Ay error arrglar en la tarde
 router.delete('/:id', soloRol('admin'), async (req, res) => {
   await db.query('UPDATE pedidos SET activo = 0 WHERE id = ?', [req.params.id]);
   res.json({ mensaje: 'Pedido eliminado' });
