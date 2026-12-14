@@ -17,4 +17,8 @@ function verificar(id, respuesta) {
   if (!c || c.expira < Date.now()) return false;
   return Number(respuesta) === c.respuesta;
 }
+//10.El captcha es una suma que sirve una sola vez
+//el login entrega un token con el rol 
+// y solo Rol impide que un operario haga cosas del dueño
+// solo es una medida de seguridad mas 
 module.exports = { nuevo, verificar };

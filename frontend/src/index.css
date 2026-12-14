@@ -47,7 +47,7 @@ select.estado.entregado { background: #cdebcd; }
 .fuerza.fuerte { background: #cdebcd; color: #1f5a1f; }
 
 .graficos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-
+/*14.La etiqueta viewport adapta el ancho ,investigar si funciona en cel*/
 @media (max-width: 600px) {
   .menu { flex-direction: column; align-items: stretch; }
   .formulario input, .formulario select { flex: 1 1 100%; }

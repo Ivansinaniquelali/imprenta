@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS clientes (
   contacto VARCHAR(100) NOT NULL,
   activo TINYINT NOT NULL DEFAULT 1        -- 1 existe 0 eliminado logico
 );
-
+--backend,schema sql esto , punto 1
 CREATE TABLE IF NOT EXISTS pedidos (
   id INT AUTO_INCREMENT PRIMARY KEY,
   cliente_id INT NOT NULL,

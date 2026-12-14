@@ -4,7 +4,7 @@ const { body } = require('express-validator');
 const db = require('../db');
 const validar = require('../middleware/validar');
 const { auth, soloRol } = require('../middleware/auth');
-
+//6.valido el frontend para avisar rapido al backend
 const reglas = [
   body('nombre').trim().isLength({ min: 3 }).withMessage('Nombre minimo 3 letras'),
   body('telefono').matches(/^[0-9]{7,12}$/).withMessage('Telefono solo numeros de 7 a 12 digitos'),

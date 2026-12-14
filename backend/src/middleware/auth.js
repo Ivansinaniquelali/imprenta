@@ -20,6 +20,8 @@ function soloRol(...roles) {
     }
     next();
   };
+  // 10.esta conectodo capcha ay un error no lo entiedo buscar solucion
+  // ya lo resolvi pero no lo entendi estudiar esa parte
 }
 
 module.exports = { auth, soloRol };

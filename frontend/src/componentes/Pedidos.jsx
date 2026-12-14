@@ -11,7 +11,7 @@ export default function Pedidos({ usuario }) {
   const [form, setForm] = useState(vacio);
   const [editando, setEditando] = useState(null);
   const [error, setError] = useState('');
-
+//4punto, fronted en react
   async function cargar() {
     try {
       const [p, c, o] = await Promise.all([api.get('/pedidos'), api.get('/clientes'), api.get('/pedidos/opciones')]);
@@ -27,7 +27,7 @@ export default function Pedidos({ usuario }) {
   const presupuesto = form.cantidad > 0
     ? (precios[form.tipo_producto] * factores[form.material] * form.cantidad).toFixed(2)
     : '0.00';
-
+ ////6.valido el frontend para avisar rapido al backend
   function validar() {
     if (!form.cliente_id) return 'Elige un cliente';
     if (!(Number(form.cantidad) >= 1 && Number(form.cantidad) <= 100000)) return 'Cantidad entre 1 y 100000';

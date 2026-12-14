@@ -8,6 +8,8 @@ router.use(auth);
 
 // datos para el grafico
 router.get('/estadisticas', async (req, res) => {
+  //8.La base cuenta los pedidos por estado y suma montos por producto
+  //Chart.js los dibuja
   const [porEstado] = await db.query(
     'SELECT estado, COUNT(*) AS total FROM pedidos WHERE activo = 1 GROUP BY estado');
   const [porTipo] = await db.query(
@@ -21,7 +23,7 @@ router.get('/pedidos.pdf', async (req, res) => {
     `SELECT p.id, c.nombre AS cliente, p.tipo_producto, p.cantidad, p.presupuesto, p.fecha_entrega, p.estado
      FROM pedidos p JOIN clientes c ON c.id = p.cliente_id
      WHERE p.activo = 1 ORDER BY p.id`);
-
+//7.El servidor consulta los pedidos activos y con la librería pdfkit dibuja la tabla y el total
   const doc = new PDFDocument({ margin: 40, size: 'A4' });
   res.setHeader('Content-Type', 'application/pdf');
   res.setHeader('Content-Disposition', 'inline; filename=reporte_pedidos.pdf');

@@ -1,11 +1,11 @@
-// menu de arriba recibe todo por props
+// punto 2 ,menu de arriba recibe todo por props
 export default function Menu({ usuario, pagina, onCambiar, onSalir }) {
   const opciones = [
     { id: 'pedidos', texto: 'Pedidos' },
     { id: 'clientes', texto: 'Clientes' },
     { id: 'estadisticas', texto: 'Estadisticas' }
   ];
-  // el log solo lo ve el admin
+  // el log solo lo ve el admin o dueño
   if (usuario.rol === 'admin') opciones.push({ id: 'log', texto: 'Log de acceso' });
 
   return (

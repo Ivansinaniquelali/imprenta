@@ -20,6 +20,8 @@ async function guardarLog(usuario, req, evento) {
     [usuario, req.ip, evento, req.headers['user-agent'] || 'desconocido']
   );
 }
+//13.Guarda usuario,IP,evento y navegador
+//la fecha y hora las pone la base no conecta 
 
 router.get('/captcha', (req, res) => res.json(captcha.nuevo()));
 
@@ -71,6 +73,9 @@ router.post('/login',
     const ok = await bcrypt.compare(password, u.password);
     if (!ok) {
       const intentos = u.intentos + 1;
+      //no caso de aplicar investigar como.
+      //11.Cada fallo suma 1 al tercero la cuenta se bloquea 
+      //5 minutos y después puede entrar otra vez
       if (intentos >= MAX_INTENTOS) {
         await db.query(
           'UPDATE usuarios SET intentos = 0, bloqueado_hasta = DATE_ADD(NOW(), INTERVAL ? MINUTE) WHERE id = ?',
@@ -96,7 +101,7 @@ router.post('/logout', auth, async (req, res) => {
   res.json({ mensaje: 'Sesion cerrada' });
 });
 
-// paso 1 de recuperar: se pide un codigo
+// paso 1 de recuperar se pide un codigo
 router.post('/olvide',
   body('email').isEmail().withMessage('Correo no valido'),
   validar,
@@ -104,7 +109,10 @@ router.post('/olvide',
     const [filas] = await db.query('SELECT id FROM usuarios WHERE email = ?', [req.body.email]);
     const respuesta = { mensaje: 'Si el correo existe se genero un codigo de recuperacion' };
     if (filas.length) {
+      //
       const codigo = crypto.randomBytes(3).toString('hex'); // ej a1b2c3
+      //12.se genera un codigo que dura 15 minutos
+      //el codigo sale en la pantalla
       await db.query(
         'UPDATE usuarios SET token_reset = ?, reset_expira = DATE_ADD(NOW(), INTERVAL 15 MINUTE) WHERE id = ?',
         [codigo, filas[0].id]);

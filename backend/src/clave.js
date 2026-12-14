@@ -9,4 +9,8 @@ function fuerzaClave(clave) {
   if (puntos === 3) return 'intermedio';
   return 'fuerte';
 }
+//9.la contraseña debe cumplir varios requisitos
+//si es muy debil se rechaza ademas
+// se guarda cifrada con bcrypt y no en texto normal
+//investiga es mucha macana
 module.exports = { fuerzaClave };
